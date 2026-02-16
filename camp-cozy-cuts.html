@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camp Cozy Cuts — Grooming at The Dog Den</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FAF6F0;--warm-white:#FFFCF8;--sage:#7A8B6F;--sage-dark:#5C6B52;
+  --sage-light:#D4DDD0;--charcoal:#2C2C2C;--warm-gray:#6B6560;--tan:#C9A96E;
+  --tan-light:#E8D5B0;--blush:#E8D5C4;--forest:#3B4A34;
+  --radius:16px;--radius-lg:24px;
+  --shadow:0 4px 30px rgba(44,44,44,0.08);--shadow-lg:0 12px 50px rgba(44,44,44,0.12)
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--charcoal);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600}
+a{text-decoration:none;color:inherit}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(250,246,240,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.04);transition:all .3s}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.06)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:80px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--forest);display:flex;align-items:center;gap:10px}
+.nav-logo-sub{font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--warm-gray);display:block;letter-spacing:.04em}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--warm-gray);transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--sage-dark)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--sage);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--sage);color:white!important;padding:12px 28px;border-radius:50px;font-weight:600;font-size:.9rem;transition:all .3s}
+.nav-cta:hover{background:var(--sage-dark);transform:translateY(-1px)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--charcoal);border-radius:2px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;background:linear-gradient(170deg,var(--cream) 0%,var(--warm-white) 40%,var(--sage-light) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(122,139,111,0.1) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,169,110,0.08) 0%,transparent 70%);border-radius:50%}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(122,139,111,0.12);padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--sage-dark);margin-bottom:24px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.1;color:var(--forest);margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--sage);display:inline-block;position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:8px;background:var(--tan-light);opacity:.5;z-index:-1;border-radius:4px}
+.hero p{font-size:1.15rem;line-height:1.7;color:var(--warm-gray);margin-bottom:36px;max-width:520px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;border-radius:50px;font-weight:600;font-size:1rem;transition:all .3s;border:none;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--sage);color:white;box-shadow:0 4px 20px rgba(122,139,111,0.3)}
+.btn-primary:hover{background:var(--sage-dark);transform:translateY(-2px);box-shadow:0 6px 30px rgba(122,139,111,0.4)}
+.btn-outline{background:transparent;color:var(--sage-dark);border:2px solid var(--sage-light)}
+.btn-outline:hover{border-color:var(--sage);background:rgba(122,139,111,0.05)}
+.hero-visual{position:relative}
+.hero-img-wrapper{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5;background:var(--sage-light)}
+.hero-img-wrapper img{width:100%;height:100%;object-fit:cover}
+.hero-float-card{position:absolute;background:white;border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;animation:float 3s ease-in-out infinite}
+.hero-float-card.top{top:-20px;right:-20px}
+.hero-float-card.bottom{bottom:30px;left:-30px}
+.float-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.float-icon.green{background:rgba(122,139,111,0.12)}
+.float-icon.gold{background:rgba(201,169,110,0.15)}
+.float-text strong{display:block;font-size:.85rem;color:var(--charcoal)}
+.float-text span{font-size:.78rem;color:var(--warm-gray)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.placeholder-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--sage-light) 0%,var(--blush) 100%)}
+
+/* TRUST BAR */
+.trust-bar{padding:40px 0;background:var(--warm-white);border-top:1px solid rgba(0,0,0,0.04);border-bottom:1px solid rgba(0,0,0,0.04)}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.trust-badge{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;color:var(--sage-dark)}
+.trust-badge-icon{width:36px;height:36px;border-radius:50%;background:rgba(122,139,111,0.12);display:flex;align-items:center;justify-content:center;font-size:1rem}
+
+/* SECTION HEADERS */
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--sage);margin-bottom:16px}
+.section-label::before{content:'';width:30px;height:2px;background:var(--sage)}
+.section-title{font-size:clamp(2rem,3.5vw,2.8rem);color:var(--forest);margin-bottom:16px;line-height:1.2}
+.section-subtitle{font-size:1.05rem;color:var(--warm-gray);line-height:1.7;max-width:620px;margin-bottom:60px}
+
+/* SERVICES */
+.services{padding:120px 0;background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.service-card{background:white;border-radius:var(--radius-lg);padding:40px 32px;transition:all .4s;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--sage);transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:24px;background:linear-gradient(135deg,var(--sage-light),rgba(122,139,111,0.15))}
+.service-card h3{font-size:1.3rem;margin-bottom:12px;color:var(--forest)}
+.service-card p{font-size:.95rem;line-height:1.7;color:var(--warm-gray);margin-bottom:20px}
+.service-details{font-size:.85rem;color:var(--warm-gray);line-height:1.6;margin-bottom:16px;padding-left:16px;border-left:2px solid var(--sage-light)}
+.service-link{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--sage);margin-top:8px;transition:gap .3s}
+.service-link:hover{gap:10px}
+
+/* ABOUT */
+.about{padding:120px 0;background:var(--forest);color:white;position:relative;overflow:hidden}
+.about::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(135deg,rgba(122,139,111,0.15) 0%,transparent 60%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.about-img-main{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:3/4;background:rgba(255,255,255,0.1)}
+.about-img-accent{position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;border-radius:var(--radius);overflow:hidden;border:6px solid var(--forest);box-shadow:var(--shadow-lg);background:rgba(255,255,255,0.1)}
+.about .section-label{color:var(--tan)}.about .section-label::before{background:var(--tan)}
+.about .section-title{color:white}
+.about-text{font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,0.75);margin-bottom:24px}
+.about-quote{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--tan-light);border-left:3px solid var(--tan);padding-left:24px;margin:32px 0;line-height:1.6}
+.about-stats{display:flex;gap:40px;margin-top:40px}
+.stat-item strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--tan)}
+.stat-item span{font-size:.85rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:.06em}
+
+/* TEAM */
+.team{padding:120px 0;background:var(--warm-white)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px}
+.team-card{text-align:center}
+.team-photo{width:180px;height:180px;border-radius:50%;margin:0 auto 20px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--sage-light),var(--blush))}
+.team-photo .placeholder-img{border-radius:50%;font-size:2.5rem}
+.team-card h4{font-size:1.2rem;color:var(--forest);margin-bottom:6px}
+.team-card .team-role{font-size:.9rem;color:var(--sage);font-weight:600;margin-bottom:8px}
+.team-card p{font-size:.88rem;color:var(--warm-gray);line-height:1.6}
+
+/* CERTIFICATIONS */
+.certs{padding:120px 0;background:var(--cream)}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.cert-card{background:white;border-radius:var(--radius-lg);padding:36px 28px;border:1px solid rgba(0,0,0,0.04);transition:all .3s}
+.cert-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.cert-icon{font-size:2rem;margin-bottom:16px}
+.cert-card h3{font-size:1.15rem;color:var(--forest);margin-bottom:10px}
+.cert-card p{font-size:.92rem;line-height:1.7;color:var(--warm-gray)}
+
+/* CAMP + GROOMING */
+.camp-combo{padding:120px 0;background:linear-gradient(180deg,var(--warm-white) 0%,var(--sage-light) 100%)}
+.combo-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:60px}
+.combo-steps{counter-reset:step}
+.combo-step{padding:20px 0;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;gap:16px;align-items:flex-start}
+.combo-step-num{width:40px;height:40px;border-radius:50%;background:var(--sage);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0}
+.combo-step h4{font-size:1rem;color:var(--forest);margin-bottom:4px}
+.combo-step p{font-size:.9rem;color:var(--warm-gray);line-height:1.5}
+.combo-addons{background:white;border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow)}
+.combo-addons h3{font-size:1.3rem;color:var(--forest);margin-bottom:20px}
+.addon-item{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:.95rem;color:var(--warm-gray);border-bottom:1px solid rgba(0,0,0,0.04)}
+.addon-item span:first-child{font-size:1.1rem}
+
+/* PRICING NOTE */
+.pricing-note{padding:80px 0;background:var(--cream)}
+.pricing-note-inner{max-width:700px;margin:0 auto;text-align:center}
+.pricing-note-inner h2{font-size:clamp(1.8rem,3vw,2.4rem);color:var(--forest);margin-bottom:20px}
+.pricing-note-inner>p{font-size:1.05rem;color:var(--warm-gray);line-height:1.7;margin-bottom:28px}
+.pricing-factors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:32px}
+.pricing-factor{background:white;padding:10px 20px;border-radius:50px;font-size:.88rem;font-weight:500;color:var(--sage-dark);border:1px solid var(--sage-light)}
+
+/* FAQ */
+.faq{padding:120px 0;background:var(--warm-white)}
+.faq-grid{max-width:780px;margin:60px auto 0}
+.faq-item{border-bottom:1px solid rgba(0,0,0,0.08)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:24px 0;cursor:pointer;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--forest);background:none;border:none;width:100%;text-align:left;transition:color .2s}
+.faq-question:hover{color:var(--sage)}
+.faq-toggle{width:32px;height:32px;border-radius:50%;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;transition:all .3s;color:var(--sage-dark)}
+.faq-item.active .faq-toggle{background:var(--sage);color:white;transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.active .faq-answer{max-height:400px}
+.faq-answer p{padding-bottom:24px;font-size:.95rem;line-height:1.7;color:var(--warm-gray)}
+
+/* CTA */
+.cta{padding:100px 0;background:linear-gradient(135deg,var(--sage) 0%,var(--forest) 100%);text-align:center;color:white;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-50%;left:-25%;width:150%;height:200%;background:radial-gradient(ellipse,rgba(201,169,110,0.1) 0%,transparent 60%)}
+.cta h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:16px;position:relative}
+.cta p{font-size:1.1rem;opacity:.85;margin-bottom:36px;position:relative}
+.cta .btn{position:relative;background:white;color:var(--forest);box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+.cta .btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(0,0,0,0.2)}
+
+/* FOOTER */
+.footer{background:var(--charcoal);color:rgba(255,255,255,0.7);padding:80px 0 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.footer-brand .nav-logo{color:white;margin-bottom:16px}
+.footer-brand p{font-size:.9rem;line-height:1.7;max-width:300px}
+.footer h4{font-size:.95rem;color:white;margin-bottom:20px;font-family:'DM Sans',sans-serif;font-weight:600}
+.footer ul{list-style:none}.footer ul li{margin-bottom:12px}
+.footer ul a{font-size:.9rem;transition:color .2s}.footer ul a:hover{color:var(--tan-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:30px;display:flex;align-items:center;justify-content:space-between;font-size:.85rem}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:background .3s;font-size:.9rem}
+.footer-socials a:hover{background:var(--sage)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .services-grid,.certs-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+  .combo-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-visual{order:-1;max-width:400px;margin:0 auto}
+  .hero-float-card.top{top:10px;right:10px}
+  .hero-float-card.bottom{bottom:10px;left:10px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-img-accent{display:none}
+  .services-grid,.certs-grid,.team-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--cream);padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.1);gap:16px}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span><img src="https://thedendog.com/wp-content/uploads/2025/06/dogden_logo.png" alt="The Dog Den Logo" style="height:44px;width:auto"></span>
+      <div>Camp Cozy Cuts<span class="nav-logo-sub">Grooming at The Dog Den</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#camp">Camp + Groom</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Book a Groom</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <div class="hero-badge">🐾 Fear Free Certified · Edmond, OK</div>
+        <h1>Wild at Heart, <em>Tamed with Love</em></h1>
+        <p>A calm, cozy, and fear-free grooming experience where every dog feels safe, understood, and genuinely cared for. Personalized grooming that honors each dog's emotional well-being.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book Your Groom →</a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-img-wrapper">
+          <img src="https://thedendog.com/wp-content/uploads/2025/07/IMG_2208.webp" alt="Happy dog at The Dog Den">
+        </div>
+        <div class="hero-float-card top">
+          <div class="float-icon green">🩺</div>
+          <div class="float-text"><strong>Pet CPR Certified</strong><span>Safety-first team</span></div>
+        </div>
+        <div class="hero-float-card bottom" style="animation-delay:1s">
+          <div class="float-icon gold">💆</div>
+          <div class="float-text"><strong>Canine Massage</strong><span>Certified therapists</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:20px">
+      <img src="https://thedendog.com/wp-content/uploads/2025/07/Group-33-1024x40.jpg" alt="As seen on media" style="max-width:500px;width:100%;opacity:.6">
+    </div>
+    <div class="trust-inner">
+      <div class="trust-badge"><div class="trust-badge-icon">🛡️</div> Fear Free Certified</div>
+      <div class="trust-badge"><div class="trust-badge-icon">🩺</div> Pet CPR &amp; First Aid</div>
+      <div class="trust-badge"><div class="trust-badge-icon">💆</div> Canine Massage Certified</div>
+      <div class="trust-badge"><div class="trust-badge-icon">📚</div> Continuing Education</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Groom Services</div>
+      <h2 class="section-title">From Tidy Trims to Full Transformations</h2>
+      <p class="section-subtitle">Every dog deserves to feel fresh, comfortable, and confident! At Camp Cozy Cuts, each groom is tailored to your dog's coat, breed, lifestyle, and comfort level. Our Fear Free Certified team works at your dog's pace — so grooming becomes a positive experience, not a stressful one.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">✂️</div>
+        <h3>Full Groom</h3>
+        <p>A complete grooming experience including bath, blow-dry, brushing, nails, ears, and a breed-style haircut.</p>
+        <div class="service-details">Pre-groom assessment · Professional shampoo &amp; conditioner · Soothing face wash · Brush &amp; blow dry · Full body/face haircut · Face, feet &amp; sanitary trim · Nail trim with Dremel · Ear cleaning · Paw pad trim · Finishing spray</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪮</div>
+        <h3>Face, Feet &amp; Sanitary Trim</h3>
+        <p>An in-between maintenance groom with bath, blow-dry, brushing, sanitary trim, paw trim, and careful facial detailing.</p>
+        <div class="service-details">Professional shampoo &amp; conditioner · Soothing face wash · Brush &amp; blow dry · Eye area &amp; visor trimming · Foot &amp; paw pad trimming · Sanitary trim · Nail trim with Dremel · Fluff brush out · Finishing spray</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛁</div>
+        <h3>Bath &amp; Brush Package</h3>
+        <p>A refreshing bath service including blow-dry, nails, ears, and a thorough brush-out to help reduce shedding and keep coats healthy.</p>
+        <div class="service-details">Professional shampoo &amp; conditioner · Soothing face wash · Thorough brush out &amp; blow dry · Nail trim with Dremel · Ear cleaning &amp; plucking if needed</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🐶</div>
+        <h3>Puppy / Intro Groom</h3>
+        <p>A gentle first experience designed to build trust and comfort. We go slow and follow your puppy's lead every step of the way.</p>
+        <div class="service-details">Calm salon introduction · Light bath with puppy-safe products · Gentle blow dry (as tolerated) · Face, feet &amp; sanitary trim (if comfortable) · Nail trim introduction · Light brush out</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🤍</div>
+        <h3>Senior &amp; Special-Needs</h3>
+        <p>Modified grooming with extra care for older dogs or those with mobility or health concerns. Comfort and safety come first.</p>
+        <div class="service-details">Pre-groom comfort &amp; mobility assessment · Modified techniques based on your dog's needs · Gentle bath with calming products · Extra breaks as needed</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💆</div>
+        <h3>Spa &amp; Massage Add-On</h3>
+        <p>Gentle, calming massage using canine-safe techniques. Focus on relaxation, circulation, and muscle comfort before or after grooming.</p>
+        <div class="service-details">Canine Massage or Pawssage · Slow, soothing movements tailored to your dog · Performed in a calm environment · Promotes relaxation &amp; positive grooming associations</div>
+        <a href="#contact" class="service-link">Book now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / MISSION -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal" style="position:relative">
+        <div class="about-img-main"><img src="https://thedendog.com/wp-content/uploads/2025/07/dog_den-70.webp" alt="Dog Den grooming facility"></div>
+        <div class="about-img-accent"><img src="https://thedendog.com/wp-content/uploads/2025/07/GooseonRocks.webp" alt="Dog on adventure rocks"></div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Our Mission</div>
+        <h2 class="section-title">A Cozy Grooming Retreat for Every Dog</h2>
+        <p class="about-text">At Camp Cozy Cuts, our mission is to create a calm, cozy, and fear-free grooming experience where every dog feels safe, understood, and genuinely cared for. We are dedicated to providing personalized grooming that honors each dog's emotional well-being, builds trust through gentle handling, and supports a positive relationship between pets and their families.</p>
+        <p class="about-text">We offer a warm, calming grooming retreat where dogs can relax, feel safe, and enjoy a fear-free spa day. Our purpose is to provide gentle, personalized care that honors each dog's personality, builds trust, and creates a truly cozy grooming experience from start to finish.</p>
+        <div class="about-quote">"Every grooming decision is made with your dog's comfort, safety, and trust in mind — never rushing or pushing through to get it done."</div>
+        <div class="about-stats">
+          <div class="stat-item"><strong>9+</strong><span>Years Experience</span></div>
+          <div class="stat-item"><strong>3</strong><span>Certified Groomers</span></div>
+          <div class="stat-item"><strong>100%</strong><span>Fear Free Certified</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Meet the Team</div>
+      <h2 class="section-title">More Than Stylists — Dog Lovers &amp; Safety Advocates</h2>
+      <p class="section-subtitle" style="margin-left:auto;margin-right:auto">Our groomers are lifelong learners certified in Pet CPR &amp; First Aid, Fear Free Handling, and Canine Massage Therapy. We take time to understand each dog's behavior, comfort level, and coat needs.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo"><div class="placeholder-img">👩‍🔧</div></div>
+        <h4>Megan Henry</h4>
+        <div class="team-role">Lead Groomer &amp; Manager</div>
+        <p>Camp Cozy Cuts lead Groomer &amp; Manager with 9+ years of experience. Fear Free Certified, Pet CPR &amp; First Aid Certified, and Canine Massage Certified.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><div class="placeholder-img">👩‍🔧</div></div>
+        <h4>Angela Loboda</h4>
+        <div class="team-role">Certified Groomer</div>
+        <p>A certified Groomer with 5+ years of experience. Fear Free Certified with a passion for gentle, compassionate care.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><div class="placeholder-img">👩‍🔧</div></div>
+        <h4>Eden Waggoner</h4>
+        <div class="team-role">Certified Groomer</div>
+        <p>A certified Groomer with 5+ years of experience. Fear Free Certified and dedicated to making every dog feel safe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certifications">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Certifications &amp; What They Mean</div>
+      <h2 class="section-title">Skilled, Compassionate, Always Learning</h2>
+      <p class="section-subtitle" style="margin-left:auto;margin-right:auto">We believe your dog deserves skilled, compassionate care from professionals who never stop learning. Our team holds multiple industry-recognized certifications to ensure safety, comfort, and a positive grooming experience.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🐾</div>
+        <h3>Fear Free Certified Groomers</h3>
+        <p>Focuses on reducing fear, anxiety, and stress in pets during grooming. This includes gentle handling, reading body language, using positive reinforcement, and creating a calm environment so dogs feel safe and supported.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🩺</div>
+        <h3>Pet CPR &amp; First Aid Certified</h3>
+        <p>Prepares us to recognize early signs of distress, respond to emergencies, provide basic wound care, monitor vital signs, and safely handle pets until veterinary care is available. Your dog is always in capable, safety-aware hands.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">💆</div>
+        <h3>Canine Massage Certified</h3>
+        <p>Teaches muscle anatomy, gentle therapeutic techniques, and safe pressure application to help dogs relax, improve circulation, reduce tension, and build positive grooming associations. Many dogs visibly melt into it!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMP + GROOMING COMBO -->
+<section class="camp-combo" id="camp">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Camp + Grooming</div>
+      <h2 class="section-title">The Full Den Experience</h2>
+      <p class="section-subtitle" style="margin-left:auto;margin-right:auto">Want your dog to get a full Den experience? Combine grooming with Camp daycare for a play-filled, freshly groomed pickup!</p>
+    </div>
+    <div class="combo-grid reveal">
+      <div class="combo-steps">
+        <div class="combo-step"><div class="combo-step-num">1</div><div><h4>Drop Off for Camp</h4><p>During camp drop-off hours (8–10 AM)</p></div></div>
+        <div class="combo-step"><div class="combo-step-num">2</div><div><h4>We Groom During the Day</h4><p>Based on availability, your pup gets groomed while at Camp</p></div></div>
+        <div class="combo-step"><div class="combo-step-num">3</div><div><h4>Playtime Before &amp; After</h4><p>Your dog enjoys socialized playtime around their groom session</p></div></div>
+        <div class="combo-step"><div class="combo-step-num">4</div><div><h4>Pick Up a Happy, Tired, Fresh Pup</h4><p>During camp pickup times — groomed and tuckered out!</p></div></div>
+      </div>
+      <div class="combo-addons">
+        <h3>Available Add-Ons</h3>
+        <div class="addon-item"><span>💆</span> Canine Massage</div>
+        <div class="addon-item"><span>🦷</span> Teeth Brushing</div>
+        <div class="addon-item"><span>💅</span> Nail Grind</div>
+        <div class="addon-item"><span>🐾</span> Paw Balm</div>
+        <div class="addon-item"><span>🧖</span> Calming Spa Package</div>
+        <div class="addon-item"><span>🐕</span> Pawssage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING NOTE -->
+<section class="pricing-note" id="pricing">
+  <div class="container">
+    <div class="pricing-note-inner reveal">
+      <h2>Custom Pricing for Every Pup</h2>
+      <p>Pricing varies based on dog size, breed, coat type, and current coat condition. Every pet is unique — so we provide accurate quotes based on what your dog needs.</p>
+      <div class="pricing-factors">
+        <span class="pricing-factor">Breed &amp; Size</span>
+        <span class="pricing-factor">Coat Type &amp; Length</span>
+        <span class="pricing-factor">Grooming Frequency</span>
+        <span class="pricing-factor">Matting Level</span>
+        <span class="pricing-factor">Behavior &amp; Comfort</span>
+      </div>
+      <p style="font-size:.95rem;color:var(--warm-gray)">Text or call us for a customized quote! Photos welcome — feel free to send a picture for faster pricing.</p>
+      <a href="tel:4059062598" class="btn btn-primary" style="margin-top:20px">Call (405) 906-2598</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Matting FAQ</div>
+      <h2 class="section-title">Common Questions About Matting &amp; Grooming</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <button class="faq-question">Can you brush out mats instead of shaving?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>Sometimes — but only if it can be done safely and comfortably for your dog. If brushing causes pain, stress, or skin irritation, shaving is the kinder option.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Does shaving hurt my dog?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>No. Shaving relieves discomfort caused by pulling and tight mats. Many dogs visibly relax once the mats are removed.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Why does matting happen even if I brush?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>Matting can form from moisture (baths, rain, swimming), friction (collars, harnesses, laying down), fine or curly coat textures, and skipping professional grooming too long. Surface brushing doesn't always reach the areas where matting starts.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Will my dog look "bald" if shaved?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>Not bald — just short and clean. Shaving gives the coat a fresh start and allows the skin to heal. Hair grows back, often healthier with a proper maintenance plan.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">How can I prevent matting in the future?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>We'll work with you to find a grooming schedule tailored to your dog's coat length and share brushing recommendations specific to their coat type. Prevention is always easier and more comfortable than removal.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">Not sure if your dog is matted?<span class="faq-toggle">+</span></button>
+        <div class="faq-answer"><p>You're not alone — matting happens to all dog parents. Life happens, coats change, and matting sneaks up fast. Our groomers are happy to assess your dog in person and recommend the safest groom for your pup.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery" style="padding:120px 0;background:var(--warm-white)">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label" style="justify-content:center">Behind the Scenes</div>
+      <h2 class="section-title">A Day at Camp Cozy Cuts</h2>
+      <p class="section-subtitle" style="margin-left:auto;margin-right:auto">Calm handling, comfort-first techniques, coat prep &amp; bath routines, and finishing touches. Because we believe grooming should be kind, educational, and fun — for dogs and their humans!</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:16px;margin-top:60px" class="reveal">
+      <div style="grid-column:span 2;grid-row:span 2;border-radius:var(--radius-lg);overflow:hidden"><img src="https://thedendog.com/wp-content/uploads/2025/07/dog_den-67.webp" alt="Dog at The Den" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="border-radius:var(--radius);overflow:hidden;aspect-ratio:1"><img src="https://thedendog.com/wp-content/uploads/2025/07/dog_den-70.webp" alt="Dog Den facility" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="border-radius:var(--radius);overflow:hidden;aspect-ratio:1"><img src="https://thedendog.com/wp-content/uploads/2025/07/DenBedrooms.webp" alt="Cozy den bedrooms" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="border-radius:var(--radius);overflow:hidden;aspect-ratio:1"><img src="https://thedendog.com/wp-content/uploads/2025/07/GooseonRocks.webp" alt="Dog on adventure rocks" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="border-radius:var(--radius);overflow:hidden;aspect-ratio:1"><img src="https://thedendog.com/wp-content/uploads/2025/07/dog_den-13.webp" alt="Dog at The Den" style="width:100%;height:100%;object-fit:cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Book Your Groom Today!</h2>
+    <p>Text or call us to schedule. Photos welcome for faster pricing!</p>
+    <a href="tel:4059062598" class="btn">Call (405) 906-2598</a>
+    <p style="margin-top:20px;font-size:.95rem;opacity:.7">
+      <strong>www.thedendog.com</strong> · 3724 E. 2nd St. Ste A, Edmond, OK 73034
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><img src="https://thedendog.com/wp-content/uploads/2025/06/dogden_logo.png" alt="The Dog Den Logo" style="height:40px;width:auto"> <div>Camp Cozy Cuts<span class="nav-logo-sub" style="color:rgba(255,255,255,0.5)">Grooming at The Dog Den</span></div></div>
+        <p>A calm, cozy, and fear-free grooming experience in Edmond, Oklahoma. Where every dog is treated like family.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Full Groom</a></li>
+          <li><a href="#services">Face, Feet &amp; Sani Trim</a></li>
+          <li><a href="#services">Bath &amp; Brush</a></li>
+          <li><a href="#services">Puppy / Intro Groom</a></li>
+          <li><a href="#services">Senior &amp; Special Needs</a></li>
+          <li><a href="#services">Spa &amp; Massage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">Our Mission</a></li>
+          <li><a href="#team">Meet the Team</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#camp">Camp + Grooming</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <ul>
+          <li>3724 E. 2nd St. Ste A</li>
+          <li>Edmond, OK 73034</li>
+          <li><a href="tel:4059062598">(405) 906-2598</a></li>
+          <li><a href="https://www.thedendog.com">www.thedendog.com</a></li>
+          <li><a href="https://instagram.com/campcozycutsgrooming">@campcozycutsgrooming</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Camp Cozy Cuts at The Dog Den. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/people/Greatest-American-Dog-Den/61572887115294/" aria-label="Facebook">f</a>
+        <a href="https://instagram.com/campcozycutsgrooming" aria-label="Instagram">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open')});
+document.querySelectorAll('.faq-question').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement;const isOpen=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));if(!isOpen)item.classList.add('active')})});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible')}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',e=>{e.preventDefault();const target=document.querySelector(anchor.getAttribute('href'));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('navLinks').classList.remove('open')}})});
+</script>
+</body>
+</html>
